@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Shakespeare Showcase — 5th Year English Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-alt: #f3ede3;
+      --ink: #1e1a18;
+      --ink-muted: #5b514b;
+      --border: #e4dacb;
+      --burgundy: #7c1d2e;
+      --burgundy-dark: #5c1320;
+      --burgundy-soft: #f9ecef;
+      --gold: #a6761f;
+      --gold-soft: #fbf4e4;
+      --teal: #1d5d63;
+      --teal-soft: #e9f4f5;
+      --green: #1e6b43;
+      --green-soft: #e7f6ee;
+      --red: #b42318;
+      --red-soft: #fef3f2;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 2px 8px rgba(30, 26, 24, 0.05);
+      --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--burgundy); text-underline-offset: 3px; }
+    a:hover { color: var(--burgundy-dark); }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--burgundy);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      z-index: 1000;
+      font-weight: 600;
+      border-radius: 0 0 var(--radius-sm) 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #2b0c14 0%, #5e1524 55%, #7c1d2e 100%);
+      color: #fdfaf5;
+      padding: 2.3rem 1.5rem 2.1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 86% 22%, rgba(217, 173, 86, 0.24), transparent 52%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: end;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f3d48c;
+      margin-bottom: 0.45rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 2.95rem);
+      line-height: 1.12;
+      margin: 0 0 0.65rem;
+    }
+    .hero-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      color: rgba(253, 250, 245, 0.88);
+      font-size: 1.02rem;
+      margin: 0 0 1.05rem;
+      max-width: 650px;
+    }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .active-plays-pillbox {
+      background: rgba(20, 7, 10, 0.45);
+      border: 1px solid rgba(243, 212, 140, 0.38);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 1rem;
+      max-width: 315px;
+    }
+    .active-plays-pillbox .label {
+      color: #f3d48c;
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+    .active-plays-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .active-play-tag {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    /* Sticky Nav */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.6rem 1.5rem;
+      display: flex;
+      gap: 0.6rem;
+      overflow-x: auto;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-tabs { display: flex; gap: 0.4rem; flex-wrap: nowrap; }
+    .nav-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.89rem;
+      font-weight: 600;
+      padding: 0.52rem 0.92rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-tab:hover { background: var(--surface-alt); color: var(--ink); }
+    .nav-tab[aria-selected="true"] { background: var(--burgundy); color: #fff; }
+
+    .btn-print-top {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 0.45rem 0.82rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-print-top:hover { background: var(--surface-alt); }
+
+    /* Main */
+    main { max-width: 1140px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 2.5vw, 2rem); margin: 0 0 0.45rem; }
+    h3 { font-family: var(--font-display); font-size: 1.2rem; margin: 0 0 0.45rem; }
+    .lead { color: var(--ink-muted); font-size: 1rem; margin: 0 0 1.4rem; max-width: 78ch; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.95rem; }
+    .stack { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .callout {
+      background: var(--gold-soft);
+      border: 1px solid #e6d1a3;
+      border-left: 5px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1.15rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      font-size: 0.93rem;
+    }
+    .callout strong { color: #5b3f0b; }
+
+    /* 10-Lesson Roadmap (2 neat rows of 5) */
+    .timeline-10 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .step-num {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--burgundy-soft);
+      color: var(--burgundy);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.18rem 0.52rem;
+      border-radius: 999px;
+    }
+    .step-card h4 { margin: 0.15rem 0 0; font-size: 0.95rem; font-weight: 700; line-height: 1.25; }
+    .step-card p { margin: 0; font-size: 0.83rem; color: var(--ink-muted); line-height: 1.45; }
+    .step-mode { margin-top: auto; padding-top: 0.45rem; font-size: 0.75rem; font-weight: 700; color: var(--teal); }
+
+    /* Pills & Buttons */
+    .pill {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.18rem 0.52rem;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+    .pill-tragedy { background: var(--burgundy-soft); color: var(--burgundy); }
+    .pill-comedy { background: var(--teal-soft); color: var(--teal); }
+    .pill-gold { background: var(--gold-soft); color: #745111; }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+    .btn-primary:hover { background: var(--burgundy-dark); border-color: var(--burgundy-dark); }
+    .btn-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .btn-teal:hover { background: #14464b; }
+    .btn-sm { padding: 0.3rem 0.62rem; font-size: 0.79rem; }
+
+    /* 8-Play Teaser & Vote Cards */
+    .vote-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding: 0.85rem 1rem;
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .teaser-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-top: 4px solid var(--burgundy);
+      border-radius: var(--radius);
+      padding: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .teaser-card.comedy { border-top-color: var(--teal); }
+    .teaser-card.selected-play {
+      border-color: var(--green);
+      background: #f6fcf8;
+      box-shadow: 0 0 0 3px rgba(30, 107, 67, 0.12);
+    }
+    .teaser-props {
+      font-size: 0.8rem;
+      background: var(--surface-alt);
+      padding: 0.38rem 0.55rem;
+      border-radius: 7px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .teaser-footer {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .vote-counter { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.82rem; font-weight: 700; }
+    .vote-num { min-width: 24px; text-align: center; color: var(--burgundy); }
+
+    /* Detective Market Game */
+    .game-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.9rem;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 0.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .mode-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .mode-btn.active { background: var(--surface); color: var(--burgundy); box-shadow: var(--shadow-sm); }
+    .score-pill {
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid #bce2cd;
+    }
+    .feedback-bar {
+      min-height: 2.3rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+    }
+    .feedback-bar.ok { background: var(--green-soft); color: var(--green); }
+    .feedback-bar.err { background: var(--red-soft); color: var(--red); }
+
+    .clue-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      padding: 0.95rem;
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      border: 1px dashed #cfc2ae;
+      min-height: 74px;
+      margin-bottom: 0.95rem;
+    }
+    .clue-chip {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.48rem 0.82rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .clue-chip:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .clue-chip.selected {
+      border-color: var(--burgundy);
+      background: var(--burgundy-soft);
+      color: var(--burgundy-dark);
+      box-shadow: 0 0 0 3px rgba(124, 29, 46, 0.15);
+    }
+    .clue-chip.quote-chip {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.92rem;
+      line-height: 1.4;
+      flex: 1 1 280px;
+    }
+
+    .drop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; }
+    .drop-zone {
+      appearance: none;
+      text-align: left;
+      width: 100%;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-height: 185px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .drop-zone:hover { border-color: var(--burgundy); background: #fffdfb; }
+    .drop-zone.ready { border-style: dashed; border-color: var(--gold); background: #fffdf7; }
+    .drop-zone.shake { animation: shake 0.35s ease; border-color: var(--red); background: var(--red-soft); }
+    .drop-zone.flash-ok { border-color: var(--green); background: var(--green-soft); }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .drop-title { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; }
+    .drop-sub { font-size: 0.77rem; color: var(--ink-muted); }
+    .matched-list { display: flex; flex-direction: column; gap: 0.38rem; margin-top: 0.2rem; }
+    .matched-item {
+      background: var(--green-soft);
+      border: 1px solid #bce2cd;
+      color: #144d30;
+      border-radius: 7px;
+      padding: 0.4rem 0.58rem;
+      font-size: 0.81rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    /* Timer */
+    .timer-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: linear-gradient(135deg, #2b0c14, #5c1320);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 1.05rem 1.35rem;
+    }
+    .timer-display {
+      font-family: var(--font-display);
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: #f3d48c;
+      min-width: 94px;
+    }
+    .timer-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .timer-controls .btn { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); color: #fff; }
+    .timer-controls .btn:hover { background: rgba(255,255,255,0.24); }
+    .timer-controls .btn-gold { background: #d9a74a; border-color: #d9a74a; color: #241304; }
+
+    /* Forms */
+    .field-group { display: flex; flex-direction: column; gap: 0.28rem; margin-bottom: 0.75rem; }
+    .field-group label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 0.52rem 0.72rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+    }
+    textarea { min-height: 62px; resize: vertical; }
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(124, 29, 46, 0.12);
+    }
+    .save-note { font-size: 0.8rem; color: var(--green); font-weight: 600; }
+
+    /* Details accordions */
+    details.role-detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.95rem;
+    }
+    details.role-detail + details.role-detail { margin-top: 0.55rem; }
+    details.role-detail summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.role-detail summary::-webkit-details-marker { display: none; }
+    details.role-detail summary::after { content: "+"; font-size: 1.15rem; color: var(--burgundy); font-weight: 700; }
+    details.role-detail[open] summary::after { content: "−"; }
+    details.role-detail p { margin: 0.55rem 0 0; font-size: 0.87rem; color: var(--ink-muted); }
+
+    /* Concept cards */
+    .concept-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .concept-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .concept-card.chosen { border: 2px solid var(--burgundy); background: var(--burgundy-soft); }
+    .concept-card h4 { margin: 0.3rem 0 0.22rem; font-size: 0.95rem; color: var(--ink); }
+    .concept-card p { margin: 0; font-size: 0.82rem; color: var(--ink-muted); }
+
+    /* Checklist */
+    .progress-wrap { background: var(--surface-alt); border-radius: 999px; height: 11px; overflow: hidden; margin: 0.5rem 0 1rem; }
+    .progress-fill { background: linear-gradient(90deg, var(--burgundy), var(--gold)); height: 100%; width: 0%; transition: width 0.25s ease; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.5rem 0.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.89rem;
+    }
+    .check-item:hover { background: var(--surface-alt); }
+    .check-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--burgundy); margin-top: 0.18rem; flex-shrink: 0; }
+    .check-item.done span { text-decoration: line-through; color: var(--ink-muted); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 0.72rem 0.78rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    thead th { background: var(--surface-alt); font-weight: 700; font-size: 0.77rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tbody tr.section-row td { background: var(--burgundy-soft); color: var(--burgundy-dark); font-weight: 700; }
+
+    .resource-link {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+      padding: 0.85rem 0.95rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .resource-link:hover { border-color: var(--burgundy); }
+    .resource-link strong { color: var(--burgundy); font-size: 0.93rem; }
+    .resource-link span { font-size: 0.82rem; color: var(--ink-muted); }
+
+    footer {
+      text-align: center;
+      padding: 1.7rem 1rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 1020px) {
+      .timeline-10, .grid-4, .drop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4, .drop-grid, .timeline-10 { grid-template-columns: 1fr; }
+      .btn-print-top { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    @media print {
+      .nav-bar, .timer-box, #matching-game-card, .vote-toolbar, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .hero { background: #fff !important; color: #000 !important; padding: 1rem 0; border-bottom: 2px solid #000; }
+      .hero-quote, .eyebrow, .hero-badge, .active-play-tag { color: #333 !important; border-color: #999 !important; }
+      .tab-panel { display: block !important; margin-bottom: 1.5rem; }
+      .card, .teaser-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">5th Year English (MT) &bull; Semester 2 Theatre Project</div>
+        <h1>The Shakespeare Showcase</h1>
+        <p class="hero-quote">“All the world’s a stage, and all the men and women merely players.” — As You Like It</p>
+        <div class="hero-badges">
+          <span class="hero-badge">10 Lessons (+ Buffer)</span>
+          <span class="hero-badge">Class Picks 4 of 8 Plays</span>
+          <span class="hero-badge">No Poster Presentations</span>
+          <span class="hero-badge">2 Showtime Days (2 Plays/Lesson &bull; /25)</span>
+        </div>
+      </div>
+
+      <div class="active-plays-pillbox">
+        <div class="label">Active Class Plays (4 Selected)</div>
+        <div id="heroActivePlays" class="active-plays-tags"></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Project sections">
+    <div class="nav-inner">
+      <div class="nav-tabs" role="tablist">
+        <button class="nav-tab" role="tab" id="tab-intro" aria-selected="true" aria-controls="panel-intro" data-tab="intro">1. Intro &amp; Play Vote</button>
+        <button class="nav-tab" role="tab" id="tab-market" aria-selected="false" aria-controls="panel-market" data-tab="market">2. Detective Market</button>
+        <button class="nav-tab" role="tab" id="tab-stage" aria-selected="false" aria-controls="panel-stage" data-tab="stage">3. Page to Stage</button>
+        <button class="nav-tab" role="tab" id="tab-showtime" aria-selected="false" aria-controls="panel-showtime" data-tab="showtime">4. Showtime &amp; Rubric (/25)</button>
+      </div>
+      <button class="btn-print-top" type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- ==================== PANEL 1: INTRO & 8-PLAY VOTE ==================== -->
+    <section id="panel-intro" class="tab-panel active" role="tabpanel" aria-labelledby="tab-intro">
+      <div class="stack">
+        <div>
+          <h2>Welcome to The Shakespeare Showcase</h2>
+          <p class="lead">No long PowerPoint slides or weeks of poster presentations! Before the Easter holidays, your class chooses <strong>4 out of 8 Shakespeare plays</strong>, gets randomly cast via mystery quote strips, trades plots in our active <em>Detective Market</em>, visits <em>De Toneelzolder</em>, and performs 4 live 10-minute plays.</p>
+        </div>
+
+        <!-- 10-Lesson Roadmap (+ buffer) -->
+        <div>
+          <h3>Your 10-Lesson Project Roadmap (+ Buffer)</h3>
+          <div class="timeline-10">
+            <article class="step-card">
+              <span class="step-num">Lesson 1</span>
+              <h4>Bingo, Vote &amp; Cast</h4>
+              <p>Shakespeare Bingo, vote for your top 4 plays, find your random cast via quotes &amp; Emotional Vowels.</p>
+              <div class="step-mode">Class → 4 Groups</div>
+            </article>
+            <article class="step-card">
+              <span class="step-num">Lesson 2</span>
+              <h4>Own Your Play</h4>
+              <p>Table read of your 10-min script, divide acting &amp; production roles, prep your 3-Prop Story Kit.</p>
+              <div class="step-mode">Base Groups (7–8)</div>
+            </article>
+            <article class="step-card">
+              <span class="step-num">Lesson 3</span>
+              <h4>Detective Market</h4>
+              <p>Mix into expert groups of 4! Match props &amp; quotes, tell stories in 3 min &amp; fill in Passport.</p>
+              <div class="step-mode">Expert Groups (4)</div>
+            </article>
+            <article class="step-card">
+              <span class="step-num">Lesson 4</span>
+              <h4>Voice &amp; Pronunciation</h4>
+              <p>Table reading workshop focusing on pronunciation, volume, intonation &amp; staging concept.</p>
+              <div class="step-mode">Base Groups (7–8)</div>
+            </article>
+            <article class="step-card">
+              <span class="step-num">Lesson 5</span>
+              <h4>De Toneelzolder</h4>
+              <p>Pick 1 clear costume piece + 1 prop per character in <em>De Toneelzolder</em> &amp; start off-book practice.</p>
+              <div class="step-mode">Costume Attic + Class</div>
+            </article>
+            <article class="step-card">
+              <span class="step-num">Lesson 6</span>
+              <h4>Blocking &amp; Movement</h4>
+              <p>Tape the stage with masking tape. Plan exact positions, entrances, exits, facing the audience &amp; gestures.</p>
+              <div class="step-mode">On Your Feet! (Part 1)</div>
+            </article>
+            <article class="step-card">
+              <span class="step-num">Lesson 7</span>
+              <h4>Rehearsal &amp; Notes</h4>
+              <p>Full non-stop run-through on your feet! Apply teacher’s <em>Director’s Notes</em> to sharpen movement &amp; emotion.</p>
+              <div class="step-mode">On Your Feet! (Part 2)</div>
+            </article>
+            <article class="step-card">
+              <span class="step-num">Lesson 8</span>
+              <h4>Dress Rehearsal</h4>
+              <p>Full run with costumes, props, slides &amp; sound cues + give structured Peer Feedback to a buddy.</p>
+              <div class="step-mode">Full Run + Buddies</div>
+            </article>
+            <article class="step-card">
+              <span class="step-num">Lesson 9</span>
+              <h4>Showtime — Day 1</h4>
+              <p>15 min warm-up &amp; quick rehearsal, then <strong>Groups 1 &amp; 2</strong> perform live (~10 min each) + Bard Awards!</p>
+              <div class="step-mode">Live Stage (Plays 1 &amp; 2)</div>
+            </article>
+            <article class="step-card">
+              <span class="step-num">Lesson 10</span>
+              <h4>Showtime — Day 2</h4>
+              <p>15 min warm-up &amp; quick rehearsal, then <strong>Groups 3 &amp; 4</strong> perform live + Bard Awards ceremony!</p>
+              <div class="step-mode">Live Stage (Plays 3 &amp; 4)</div>
+            </article>
+          </div>
+          <p style="margin:0.65rem 0 0; font-size:0.84rem; color:var(--ink-muted);"><em>Note: Your teacher also has a flexible buffer lesson built into the semester calendar in case of missed school days or extra rehearsal needs before Easter.</em></p>
+        </div>
+
+        <!-- Lesson 1 Activities -->
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill pill-gold">Lesson 1 &bull; Part A (20 min)</span>
+            <h3 style="margin-top:0.35rem;">Shakespeare Bingo</h3>
+            <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">You have 20 minutes to research William Shakespeare’s life, theatre, and invented words to fill your bingo grid. When your teacher calls out the facts, the first student with <strong>four in a row</strong> wins!</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-tragedy">Lesson 1 &bull; Part B (10 min)</span>
+            <h3 style="margin-top:0.35rem;">Speed-Date the 8 Plays</h3>
+            <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">Read the 8 teasers below (try <em>Blind Date Mode</em> first so you vote purely on the drama!). Every student votes for their <strong>top 2</strong> plays — the <strong>Top 4</strong> become our class’s official plays.</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-comedy">Lesson 1 &bull; Part C (20 min)</span>
+            <h3 style="margin-top:0.35rem;">Find Your Cast &amp; Vowels</h3>
+            <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">Draw a mystery quote strip and find the 6–7 classmates whose lines belong to the same play! Then stand in a circle for <strong>Emotional Vowels</strong>: pick an emotion, speak <em>only the vowels</em> (e.g. “Oh… Oh-ee-oh!”), then say the full line with that same intensity.</p>
+          </div>
+        </div>
+
+        <!-- Interactive 8-Play Teaser Gallery & Class Vote -->
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:0.75rem; margin-bottom:0.8rem;">
+            <div>
+              <h3 style="margin:0;">The 8 Plays — Teaser Gallery &amp; Class Vote</h3>
+              <p style="margin:0.2rem 0 0; font-size:0.87rem; color:var(--ink-muted);">Tally class votes or select the <strong>4 winning plays</strong>. The Detective Market matching game &amp; Passport in Tab 2 will automatically update to match your 4 chosen plays!</p>
+            </div>
+            <span id="selectionStatus" class="score-pill">4 / 4 plays active</span>
+          </div>
+
+          <div class="vote-toolbar no-print">
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+              <button id="blindToggleBtn" class="btn btn-teal" type="button">🎭 Enable Blind Date Mode (Hide Titles)</button>
+              <button id="pickTop4Btn" class="btn btn-primary" type="button">🏆 Select Top 4 Voted Plays</button>
+              <button id="resetVotesBtn" class="btn" type="button">Reset Votes</button>
+            </div>
+            <button id="copyShareBtn" class="btn" type="button">🔗 Copy Link with Chosen 4</button>
+          </div>
+
+          <div id="teaserGrid" class="grid-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 2: LESSON 2 & 3 DETECTIVE MARKET ==================== -->
+    <section id="panel-market" class="tab-panel" role="tabpanel" aria-labelledby="tab-market">
+      <div class="stack">
+        <div>
+          <h2>Lessons 2 &amp; 3: Own Your Play &amp; Detective Market</h2>
+          <p class="lead">First, master your own play in <strong>Lesson 2</strong>. Then, in <strong>Lesson 3</strong>, mix into <strong>Expert Groups of 4</strong> (one expert per play) to crack clues and trade stories around the table — no boring presentations!</p>
+        </div>
+
+        <div class="callout">
+          <div style="font-size:1.35rem; line-height:1.2;" aria-hidden="true">🧳</div>
+          <div>
+            <strong>Lesson 2 Mission (Base Groups):</strong> Do a full table read of your 10-minute script, divide roles on Tab 3, and prepare your <strong>Story Kit</strong> for Lesson 3: (1) know the 4–5 key turning points cold, (2) bring/sketch your <strong>3 iconic props</strong>, and (3) practise telling the story in <strong>3 minutes without notes</strong>!
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill pill-gold">Lesson 3 &bull; Round 1 (12 min)</span>
+            <h3 style="margin-top:0.35rem;">Match the Bard!</h3>
+            <p style="margin:0; font-size:0.87rem; color:var(--ink-muted);">Work together on the Prop &amp; Quote Matcher below. <strong>Rule:</strong> Experts may <em>not</em> spoil their own play’s answers right away — only drop cryptic hints or say “warmer / colder”!</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-tragedy">Lesson 3 &bull; Round 2 (24 min)</span>
+            <h3 style="margin-top:0.35rem;">Spill the Tea, Bard!</h3>
+            <p style="margin:0; font-size:0.87rem; color:var(--ink-muted);">Each expert gets <strong>3 minutes</strong> to tell their story using their 3 props on the table as a visual timeline. Tablemates ask 1 question and fill in their <em>Shakespeare Passport</em>.</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-comedy">Lesson 3 &bull; Round 3 (10 min)</span>
+            <h3 style="margin-top:0.35rem;">Whose Scene Is It?</h3>
+            <p style="margin:0; font-size:0.87rem; color:var(--ink-muted);">Class speed-check! Your teacher throws out a quote or prop clue — <strong>only</strong> students from the <em>other</em> 3 plays may buzz in and explain what happens in that scene.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Matching Game -->
+        <div id="matching-game-card" class="card">
+          <div class="game-header">
+            <div>
+              <h3 style="margin:0;">Interactive Challenge: Match the Bard!</h3>
+              <p style="margin:0.2rem 0 0; font-size:0.85rem; color:var(--ink-muted);">Loaded automatically with your class’s 4 chosen plays. Click a clue card, then click the matching play.</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem;">
+              <div class="mode-switch" role="group" aria-label="Game mode">
+                <button class="mode-btn active" type="button" data-game-mode="props">Part A: 12 Iconic Props</button>
+                <button class="mode-btn" type="button" data-game-mode="quotes">Part B: 4 Micro-Scenes</button>
+              </div>
+              <span id="gameScore" class="score-pill">0 / 12 matched</span>
+              <button id="resetGameBtn" class="btn" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div id="gameFeedback" class="feedback-bar" aria-live="polite">
+            Select a card above, then click the play it belongs to.
+          </div>
+
+          <div id="clueTray" class="clue-tray" aria-label="Unmatched clues"></div>
+          <div id="dropGrid" class="drop-grid"></div>
+        </div>
+
+        <!-- 3-Minute Timer -->
+        <div class="timer-box">
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.2rem;">Round 2 Tool &bull; Prop-Powered Storytelling</div>
+            <strong style="font-size:1.03rem;">3-Minute Expert Story Timer</strong>
+            <div style="font-size:0.83rem; color:rgba(255,255,255,0.82);">Place each of your 3 props on the table as you mention it to build a mini timeline!</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+            <div id="timerDisplay" class="timer-display">03:00</div>
+            <div class="timer-controls">
+              <button id="timerStartBtn" class="btn btn-gold" type="button">Start</button>
+              <button id="timerPauseBtn" class="btn" type="button">Pause</button>
+              <button id="timerResetBtn" class="btn" type="button">Reset 3:00</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Digital Shakespeare Passport -->
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+            <div>
+              <h3 style="margin:0;">My Shakespeare Passport</h3>
+              <p style="margin:0.2rem 0 0; font-size:0.86rem; color:var(--ink-muted);">Fill in the 4 active class plays as your expert group shares their stories. Saved automatically in your browser.</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.7rem;">
+              <span id="passportSaveStatus" class="save-note" aria-live="polite"></span>
+              <button class="btn btn-primary no-print" type="button" onclick="window.print()">Print Passport</button>
+            </div>
+          </div>
+          <div id="passportGrid" class="grid-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 3: LESSONS 4-8 PAGE TO STAGE ==================== -->
+    <section id="panel-stage" class="tab-panel" role="tabpanel" aria-labelledby="tab-stage">
+      <div class="stack">
+        <div>
+          <h2>Lessons 4–8: From Page to Stage</h2>
+          <p class="lead">Five full lessons to build your play step by step — voice, costumes, stage positions, movement, and dress rehearsal! Every group member <strong>acts on stage</strong> <em>and</em> owns <strong>one production hat</strong> behind the scenes.</p>
+        </div>
+
+        <!-- Lessons 4, 5, 6, 7, 8 Breakdown -->
+        <div class="timeline-10">
+          <div class="card" style="padding:1rem;">
+            <span class="pill pill-gold">Lesson 4</span>
+            <h3 style="margin-top:0.35rem; font-size:1rem;">Voice &amp; Pronunciation</h3>
+            <p style="margin:0; font-size:0.82rem; color:var(--ink-muted);">Scene-by-scene table read focusing on pronunciation, volume, intonation &amp; <em>Emotional Vowels</em>, plus choosing your staging concept.</p>
+          </div>
+          <div class="card" style="padding:1rem;">
+            <span class="pill pill-comedy">Lesson 5</span>
+            <h3 style="margin-top:0.35rem; font-size:1rem;">De Toneelzolder</h3>
+            <p style="margin:0; font-size:0.82rem; color:var(--ink-muted);">Visit <strong>De Toneelzolder</strong> to pick <strong>1 clear costume piece + 1 prop per character</strong> (stored in your group bag/box) &amp; practise lines with props.</p>
+          </div>
+          <div class="card" style="padding:1rem;">
+            <span class="pill pill-tragedy">Lesson 6</span>
+            <h3 style="margin-top:0.35rem; font-size:1rem;">Blocking &amp; Movement</h3>
+            <p style="margin:0; font-size:0.82rem; color:var(--ink-muted);">Tape the stage with <strong>masking tape</strong>. Map out exact positions, entrances, exits, facing the audience, body language &amp; safe prop handling.</p>
+          </div>
+          <div class="card" style="padding:1rem;">
+            <span class="pill pill-tragedy">Lesson 7</span>
+            <h3 style="margin-top:0.35rem; font-size:1rem;">Rehearsal &amp; Notes</h3>
+            <p style="margin:0; font-size:0.82rem; color:var(--ink-muted);">Full run-through on your feet without stopping (off-book!). Receive your teacher’s <strong>Director’s Notes</strong> and immediately polish tricky scenes.</p>
+          </div>
+          <div class="card" style="padding:1rem;">
+            <span class="pill pill-gold">Lesson 8</span>
+            <h3 style="margin-top:0.35rem; font-size:1rem;">Dress Rehearsal</h3>
+            <p style="margin:0; font-size:0.82rem; color:var(--ink-muted);">Full performance with costumes, props, slides &amp; sound cues. Watch one buddy closely and complete the <strong>Peer Feedback Form</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Production Hats + Company Planner -->
+        <div class="grid-2">
+          <div class="card">
+            <h3>Production Hats (Behind the Scenes)</h3>
+            <p style="margin-top:0; font-size:0.87rem; color:var(--ink-muted);">Every student picks one production responsibility alongside their acting role. In a group of 7–8, two students can pair up on Scenography/Costumes or Props/Sound.</p>
+
+            <details class="role-detail" open>
+              <summary>🎬 Director</summary>
+              <p>Plans <strong>blocking</strong> (where actors stand, enter, and exit inside the masking-tape stage), keeps the pacing crisp (~10 min), and makes sure nobody turns their back to the audience.</p>
+            </details>
+            <details class="role-detail">
+              <summary>🏛️ Scenography &amp; Lighting Designer</summary>
+              <p>Designs the simple classroom set (chairs/desks as throne, balcony, ship, or forest) and prepares 2–3 atmospheric backdrop slides for the projection screen.</p>
+            </details>
+            <details class="role-detail">
+              <summary>👘 Costumes &amp; Styling (De Toneelzolder)</summary>
+              <p>Coordinates the group’s visit to <strong>De Toneelzolder</strong> (1 recognizable piece per character) plus simple base outfits from home so the audience instantly knows who’s who.</p>
+            </details>
+            <details class="role-detail">
+              <summary>🗡️ Props &amp; Sound Designer</summary>
+              <p>Manages all props (including safe sword/prop handling and returning everything neatly to De Toneelzolder!) and runs 2–3 short music or sound cues.</p>
+            </details>
+            <details class="role-detail">
+              <summary>🗣️ Language &amp; Delivery Coach</summary>
+              <p>Checks pronunciation of tricky words, coaches <em>Emotional Vowels</em>, volume, and pauses, and prompts teammates during off-book rehearsals.</p>
+            </details>
+          </div>
+
+          <!-- Interactive Company Production Sheet -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.65rem;">
+              <h3 style="margin:0;">Our Company Production Sheet</h3>
+              <span id="plannerSaveStatus" class="save-note" aria-live="polite"></span>
+            </div>
+            <div class="field-group">
+              <label for="companyPlay">Our Play &amp; Group Members</label>
+              <input type="text" id="companyPlay" data-planner="companyPlay" placeholder="e.g., The Tempest — Emma, Lucas, Noah, Maya, Sofie, Bram, Lena" />
+            </div>
+            <div class="field-group">
+              <label for="actingCast">Acting Cast (Tip: split the Narrator into 2 if needed so everyone speaks!)</label>
+              <textarea id="actingCast" data-planner="actingCast" placeholder="Narrator 1: ... | Narrator 2: ... | Lead 1: ... | Lead 2: ..."></textarea>
+            </div>
+            <div class="grid-2" style="gap:0.6rem;">
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="roleDirector">🎬 Director</label>
+                <input type="text" id="roleDirector" data-planner="roleDirector" placeholder="Name(s)" />
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="roleSceno">🏛️ Scenography</label>
+                <input type="text" id="roleSceno" data-planner="roleSceno" placeholder="Name(s)" />
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="roleCostume">👘 Costumes (Toneelzolder)</label>
+                <input type="text" id="roleCostume" data-planner="roleCostume" placeholder="Name(s)" />
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="roleProps">🗡️ Props &amp; Sound</label>
+                <input type="text" id="roleProps" data-planner="roleProps" placeholder="Name(s)" />
+              </div>
+            </div>
+            <div class="field-group" style="margin-top:0.6rem;">
+              <label for="roleCoach">🗣️ Language &amp; Delivery Coach</label>
+              <input type="text" id="roleCoach" data-planner="roleCoach" placeholder="Name(s)" />
+            </div>
+            <div class="field-group">
+              <label for="stageNotes">De Toneelzolder List, Backdrop Slides &amp; Sound Cues</label>
+              <textarea id="stageNotes" data-planner="stageNotes" placeholder="List costume pieces &amp; props per character + music/SFX cues..."></textarea>
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label for="contingency">Backup Plan (Dealing with Absences / Missing Props)</label>
+              <input type="text" id="contingency" data-planner="contingency" placeholder="e.g., Who covers if someone is ill? Shared script folder on Smartschool..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- Staging Concepts -->
+        <div class="card">
+          <h3>Choose Your Staging Concept</h3>
+          <p style="margin-top:0; font-size:0.87rem; color:var(--ink-muted);">Click a concept to set your visual direction (combines easily with items from <em>De Toneelzolder</em> and your own wardrobe).</p>
+          <div id="conceptGrid" class="grid-3" style="margin-top:0.75rem;"></div>
+        </div>
+
+        <!-- Rehearsal Readiness Tracker -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <h3 style="margin:0;">Rehearsal Readiness Tracker (Lessons 2–10)</h3>
+            <strong id="checklistPercent" style="color:var(--burgundy); font-size:0.9rem;">0% Ready</strong>
+          </div>
+          <div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="checklistBarWrap">
+            <div class="progress-fill" id="checklistFill"></div>
+          </div>
+          <div id="rehearsalChecklist" class="grid-2" style="gap:0.35rem 1.2rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 4: SHOWTIME & RUBRIC (/25) ==================== -->
+    <section id="panel-showtime" class="tab-panel" role="tabpanel" aria-labelledby="tab-showtime">
+      <div class="stack">
+        <div>
+          <h2>Lessons 9 &amp; 10: Showtime Festival &amp; Assessment (/25)</h2>
+          <p class="lead">Showtime is spread across <strong>2 lessons (2 plays per lesson)</strong> so every company gets 15 minutes of warm-up, costume prep, and a quick final rehearsal before stepping onto the stage!</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill pill-tragedy">Lesson 9 &bull; Showtime Day 1</span>
+            <h3 style="margin-top:0.35rem;">Groups 1 &amp; 2 Perform Live</h3>
+            <ul style="margin:0.35rem 0 0; padding-left:1.2rem; font-size:0.88rem; color:var(--ink-muted);">
+              <li><strong>0–15 min:</strong> Costumes on, tech/slide check &amp; final quick rehearsal of tricky scenes/positions.</li>
+              <li><strong>15–40 min:</strong> Live performance of <strong>Play 1</strong> (~10 min) + quick changeover + <strong>Play 2</strong> (~10 min).</li>
+              <li><strong>40–50 min:</strong> Audience nominates <em>Bard Awards</em> &amp; Companies 1–2 pack costumes neatly.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill pill-comedy">Lesson 10 &bull; Showtime Day 2</span>
+            <h3 style="margin-top:0.35rem;">Groups 3 &amp; 4 Perform Live + Awards</h3>
+            <ul style="margin:0.35rem 0 0; padding-left:1.2rem; font-size:0.88rem; color:var(--ink-muted);">
+              <li><strong>0–15 min:</strong> Costumes on, tech/slide check &amp; final quick rehearsal of tricky scenes/positions.</li>
+              <li><strong>15–40 min:</strong> Live performance of <strong>Play 3</strong> (~10 min) + quick changeover + <strong>Play 4</strong> (~10 min).</li>
+              <li><strong>40–50 min:</strong> Class <strong>Bard Awards</strong> celebration &amp; return all items to <em>De Toneelzolder</em>!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Exact /25 Rubric -->
+        <div class="card">
+          <h3>Official Performance &amp; Process Evaluation (/25)</h3>
+          <p style="margin-top:0; font-size:0.86rem; color:var(--ink-muted);"><strong>Scoring breakdown:</strong> Individual Assessment (<strong>/8</strong>) + Group Process (<strong>/8</strong>) + Group Performance (<strong>/8</strong>) + <strong>1 Bonus Point</strong> for going above and beyond = <strong>/25</strong>.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:18%;">Category</th>
+                  <th style="width:22%;">Excellent (4)</th>
+                  <th style="width:22%;">Good (3)</th>
+                  <th style="width:20%;">Developing (2)</th>
+                  <th style="width:18%;">Needs Improvement (1)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="section-row"><td colspan="5">Part 1: Individual Assessment (/8)</td></tr>
+                <tr>
+                  <td><strong>Language, Voice &amp; Memory</strong></td>
+                  <td>Lines fully memorized. Speaks loudly, clearly, and with excellent pronunciation. Uses intonation to add real drama.</td>
+                  <td>Knows lines well. Speaks loudly enough for the room. Good pronunciation and appropriate intonation.</td>
+                  <td>Relies heavily on notes. Sometimes quiet or mumbles. Pronunciation mistakes occasionally make it hard to follow.</td>
+                  <td>Reads entirely from the script. Voice is too quiet to hear. Frequent pronunciation errors.</td>
+                </tr>
+                <tr>
+                  <td><strong>Acting &amp; Expressiveness</strong></td>
+                  <td>Highly dynamic stage presence. Excellent use of gestures and facial expressions to make the text understandable.</td>
+                  <td>Uses gestures and facial expressions well to support the meaning of the words and show emotion.</td>
+                  <td>Some attempt at acting, but mostly stiff. Gestures are limited or feel forced. Emotions don’t match the words.</td>
+                  <td>Stands completely still. No use of gestures or facial expressions. Avoids eye contact.</td>
+                </tr>
+
+                <tr class="section-row"><td colspan="5">Part 2: Group Process (/8) — Observed throughout Lessons 1–8</td></tr>
+                <tr>
+                  <td><strong>Problem-Solving &amp; Adaptability</strong></td>
+                  <td>Quickly adapted to challenges (difficult text, absences, staging issues). Found creative, independent solutions to keep moving forward.</td>
+                  <td>Handled challenges well with some guidance. Adjusted plans when needed and worked through difficult parts.</td>
+                  <td>Got stuck easily on problems. Required significant teacher intervention to move past challenges or staging issues.</td>
+                  <td>Refused to adapt or problem-solve. Allowed challenges to stop progress entirely.</td>
+                </tr>
+                <tr>
+                  <td><strong>Communication &amp; Support</strong></td>
+                  <td>Excellent active listening. Fully supported all members. Resolved any creative disagreements respectfully and productively.</td>
+                  <td>Communicated well and were generally supportive of each other. Managed minor conflicts adequately.</td>
+                  <td>Communication was sometimes one-sided. Some members were left unsupported, or unresolved conflicts slowed them down.</td>
+                  <td>Poor communication and lack of support. Disruptive conflicts or exclusionary behaviour hindered progress.</td>
+                </tr>
+
+                <tr class="section-row"><td colspan="5">Part 3: Group Performance (/8)</td></tr>
+                <tr>
+                  <td><strong>Role Distribution</strong></td>
+                  <td>Roles and lines were distributed fairly and effectively, playing to everyone’s strengths.</td>
+                  <td>Roles were generally fair, though one or two people had slightly more stage time or dialogue.</td>
+                  <td>One or two actors clearly dominated the performance, while others had very little to do or say.</td>
+                  <td>Very poor distribution. Some group members were barely involved in the performance at all.</td>
+                </tr>
+                <tr>
+                  <td><strong>Creative Interpretation</strong></td>
+                  <td>Masterful and creative interpretation! Set design, props, and costumes were used purposefully to elevate the performance and hook the audience.</td>
+                  <td>Good creative choices. Props, costumes, and basic set design were used effectively to support the story and hold attention.</td>
+                  <td>Props or costumes were sparse or an afterthought. The audience lost focus or struggled to follow the plot.</td>
+                  <td>Absent or distracting use of props, costumes, and set. The story was very difficult to follow.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Audience Bard Awards -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.7rem;">
+            <div>
+              <h3 style="margin:0;">Audience Ballot: The Bard Awards 🏆</h3>
+              <p style="margin:0.18rem 0 0; font-size:0.85rem; color:var(--ink-muted);">While watching the other 3 companies perform, nominate your favourite moments!</p>
+            </div>
+            <span id="awardsSaveStatus" class="save-note" aria-live="polite"></span>
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label for="awardProp">🗡️ Best Prop or Costume Moment</label>
+              <input type="text" id="awardProp" data-award="prop" placeholder="Which play / moment?" />
+            </div>
+            <div class="field-group">
+              <label for="awardDrama">🎭 Most Dramatic Death or Funniest Scene</label>
+              <input type="text" id="awardDrama" data-award="drama" placeholder="Which play / actor(s)?" />
+            </div>
+            <div class="field-group">
+              <label for="awardStage">✨ Sharpest Staging &amp; Visual Concept</label>
+              <input type="text" id="awardStage" data-award="stage" placeholder="Which company nailed the visual look?" />
+            </div>
+            <div class="field-group">
+              <label for="awardLine">🗣️ Standout Line Delivery</label>
+              <input type="text" id="awardLine" data-award="line" placeholder="Who delivered a line you won’t forget?" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Helpful Toolkit -->
+        <div class="card">
+          <h3>Helpful Shakespeare Toolkit</h3>
+          <div class="grid-2" style="margin-top:0.55rem;">
+            <a class="resource-link" href="https://nosweatshakespeare.com/plays/modern-translations/" target="_blank" rel="noopener noreferrer">
+              <strong>NoSweatShakespeare — Modern Translations &rarr;</strong>
+              <span>Side-by-side modern English paraphrases to decode tricky lines fast.</span>
+            </a>
+            <a class="resource-link" href="https://www.shakespeareswords.com/Public/Glossary.aspx" target="_blank" rel="noopener noreferrer">
+              <strong>Shakespeare’s Words Glossary &rarr;</strong>
+              <span>Look up unfamiliar Elizabethan words and pronunciation clues.</span>
+            </a>
+            <a class="resource-link" href="https://www.shakespeare.org.uk/explore-shakespeare/shakespedia/shakespeares-plays/" target="_blank" rel="noopener noreferrer">
+              <strong>Shakespeare Birthplace Trust — Shakespedia &rarr;</strong>
+              <span>Clear plot summaries and character breakdowns for all 8 plays.</span>
+            </a>
+            <a class="resource-link" href="https://www.folger.edu/explore/shakespeares-works/" target="_blank" rel="noopener noreferrer">
+              <strong>Folger Shakespeare Library &rarr;</strong>
+              <span>Trusted editions, background context, and performance inspiration.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    The Shakespeare Showcase &bull; 5th Year English (MT) &bull; Notes, votes &amp; checklists save locally in your browser.
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= ALL 8 PURCHASED PLAYS ================= */
+      const ALL_PLAYS = [
+        {
+          id: 'macbeth',
+          title: 'Macbeth',
+          genre: 'Tragedy',
+          theme: 'Ambition, Power & Guilt',
+          blindPitch: 'Three eerie strangers tell a brave general he’ll be king. Spurred on by his ruthless partner, he murders his way to the top — until guilt and ghosts drive them both mad.',
+          props: [
+            { id: 'mac1', label: '🗡️ Bloody Dagger' },
+            { id: 'mac2', label: '👑 Golden Crown' },
+            { id: 'mac3', label: '🧪 Witches’ Cauldron' }
+          ],
+          quote: { id: 'macq', text: '“Fair is foul, and foul is fair… Out, damned spot! Out, I say!”' }
+        },
+        {
+          id: 'hamlet',
+          title: 'Hamlet',
+          genre: 'Tragedy',
+          theme: 'Revenge, Doubt & Madness',
+          blindPitch: 'A grieving prince is visited by his dead father’s ghost with a shocking murder accusation against his own uncle. To prove the truth, he stages a trap — and spirals into chaos.',
+          props: [
+            { id: 'ham1', label: '💀 Yorick’s Skull' },
+            { id: 'ham2', label: '☠️ Vial of Poison' },
+            { id: 'ham3', label: '⚔️ Ghost’s Sword / Rapier' }
+          ],
+          quote: { id: 'hamq', text: '“To be, or not to be: that is the question… Something is rotten in the state of Denmark.”' }
+        },
+        {
+          id: 'romeo',
+          title: 'Romeo & Juliet',
+          genre: 'Tragedy',
+          theme: 'Forbidden Love & Rivalry',
+          blindPitch: 'Two teens from violently rival families fall head-over-heels at a masked party. Secret marriage, street duels, and a risky fake-death potion race toward disaster.',
+          props: [
+            { id: 'rom1', label: '🌹 Balcony Rose' },
+            { id: 'rom2', label: '💌 Undelivered Letter' },
+            { id: 'rom3', label: '🧪 Sleeping Potion' }
+          ],
+          quote: { id: 'romq', text: '“O Romeo, Romeo! Wherefore art thou Romeo? Parting is such sweet sorrow.”' }
+        },
+        {
+          id: 'othello',
+          title: 'Othello',
+          genre: 'Tragedy',
+          theme: 'Jealousy, Lies & Betrayal',
+          blindPitch: 'A celebrated general marries the woman he loves — until a bitter, two-faced “friend” plants fake clues and turns a tiny stolen handkerchief into deadly jealousy.',
+          props: [
+            { id: 'oth1', label: '🍓 Strawberry Handkerchief' },
+            { id: 'oth2', label: '💚 Green-Eyed Monster Mask' },
+            { id: 'oth3', label: '🕯️ Bedroom Candle' }
+          ],
+          quote: { id: 'othq', text: '“O, beware, my lord, of jealousy! It is the green-eyed monster… I am not what I am.”' }
+        },
+        {
+          id: 'muchado',
+          title: 'Much Ado About Nothing',
+          genre: 'Comedy',
+          theme: 'Wit, Gossip & Trickery',
+          blindPitch: 'Two sharp-tongued rivals swear they’ll never fall in love — until their friends prank them via hilarious eavesdropping, while a villain tries to sabotage a wedding with fake gossip.',
+          props: [
+            { id: 'muc1', label: '🎭 Masquerade Mask' },
+            { id: 'muc2', label: '🌿 Eavesdropping Bush & Note' },
+            { id: 'muc3', label: '👰 Wedding Veil' }
+          ],
+          quote: { id: 'mucq', text: '“I had rather hear my dog bark at a crow than a man swear he loves me!”' }
+        },
+        {
+          id: 'tempest',
+          title: 'The Tempest',
+          genre: 'Comedy',
+          theme: 'Magic, Revenge & Forgiveness',
+          blindPitch: 'A betrayed sorcerer-dad and his daughter live exiled on an enchanted island. When his enemies sail past, he conjures a wild shipwreck — unleashing spirits, romance, and redemption.',
+          props: [
+            { id: 'tem1', label: '✨ Magic Staff' },
+            { id: 'tem2', label: '⛵ Shipwrecked Boat' },
+            { id: 'tem3', label: '📖 Book of Spells' }
+          ],
+          quote: { id: 'temq', text: '“Hell is empty and all the devils are here… O brave new world, that has such people in’t!”' }
+        },
+        {
+          id: 'twelfth',
+          title: 'Twelfth Night',
+          genre: 'Comedy',
+          theme: 'Disguise, Twins & Chaos',
+          blindPitch: 'After a shipwreck separates twins, a clever sister disguises herself as a boy to work for a lovesick duke — accidentally triggering the wildest love triangle in theatre history.',
+          props: [
+            { id: 'twe1', label: '🧦 Yellow Cross-Gartered Stockings' },
+            { id: 'twe2', label: '🎩 Twin Disguise Coat' },
+            { id: 'twe3', label: '✉️ Forged Love Letter' }
+          ],
+          quote: { id: 'tweq', text: '“If music be the food of love, play on! Some are born great, some achieve greatness…”' }
+        },
+        {
+          id: 'asyoulikeit',
+          title: 'As You Like It',
+          genre: 'Comedy',
+          theme: 'Identity, Forest & Wit',
+          blindPitch: 'Banished from court, a witty heroine escapes to a magical forest disguised as a shepherd boy — and starts giving hilariously ironic dating advice to the guy who’s actually in love with her!',
+          props: [
+            { id: 'ayu1', label: '🌳 Love Poems Pinned to a Tree' },
+            { id: 'ayu2', label: '🤼 Wrestling Belt / Medal' },
+            { id: 'ayu3', label: '🧢 Shepherd Disguise Hat' }
+          ],
+          quote: { id: 'ayuq', text: '“All the world’s a stage, and all the men and women merely players.”' }
+        }
+      ];
+
+      const STAGING_CONCEPTS = [
+        { id: 'classic', emoji: '🕯️', title: 'De Toneelzolder Classic', desc: 'Black base outfits + 1 bold Elizabethan piece per character from De Toneelzolder (cape, crown, ruff, sword).' },
+        { id: 'highschool', emoji: '🎒', title: 'Modern High School Drama', desc: 'Rival cliques in hoodies, desks as lockers/balcony, gossip spread by phone texts, cafeteria drama.' },
+        { id: 'noir', emoji: '🕶️', title: 'Film Noir / Mafia Thriller', desc: 'Dark coats, sunglasses, moody monochrome backdrop slides, jazz or suspenseful crime soundtrack.' },
+        { id: 'corporate', emoji: '💼', title: 'Corporate Boardroom', desc: 'Blazers, lanyards, coffee cups, and ruthless power plays — great for Macbeth, Hamlet, or Othello.' },
+        { id: 'festival', emoji: '✨', title: 'Summer Party / Masquerade', desc: 'Bright party outfits, masquerade masks, upbeat music cues — awesome for comedies & Romeo & Juliet.' },
+        { id: 'custom', emoji: '🎨', title: 'Our Own Wild Concept', desc: 'Reality TV? Sci-fi? Western? Pitch your own twist and note it in your Production Sheet above!' }
+      ];
+
+      const REHEARSAL_TASKS = [
+        'Lesson 2: Everyone has an acting role AND one production hat.',
+        'Lesson 3: Every member completed the Detective Market & Shakespeare Passport.',
+        'Lesson 4: Full table read done — pronunciation & Emotional Vowels checked.',
+        'Lesson 4: Staging concept chosen & 2–3 digital backdrop slides assigned.',
+        'Lesson 5: Visited De Toneelzolder (1 costume piece + 1 prop per character stored safely).',
+        'Lesson 6: Classroom stage taped with masking tape; positions, entrances & exits blocked.',
+        'Lesson 7: Full non-stop run-through done on our feet & teacher’s Director’s Notes applied.',
+        'Lesson 8: Full Dress Rehearsal timed neatly (~8–11 minutes) & off-book!',
+        'Lesson 8: Peer Feedback Form completed for a buddy and tips applied.',
+        'Lessons 9–10: Warmed up, performed live & returned all Toneelzolder items neatly!'
+      ];
+
+      /* ================= STATE & URL SYNC ================= */
+      const STORAGE_KEY = 'spg_shakespeare_2627_v1';
+      function loadState() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+        catch (e) { return {}; }
+      }
+      let state = loadState();
+      function saveState(patch) {
+        const next = Object.assign({}, state, patch);
+        state = next;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        } catch (e) {}
+        return next;
+      }
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const fromUrl = params.get('plays');
+        if (fromUrl) {
+          const valid = fromUrl.split(',').filter(id => ALL_PLAYS.some(p => p.id === id));
+          if (valid.length === 4) {
+            state.selectedPlays = valid;
+            saveState({ selectedPlays: valid });
+          }
+        }
+      } catch (e) {}
+
+      if (!Array.isArray(state.selectedPlays) || state.selectedPlays.length !== 4) {
+        state.selectedPlays = ['macbeth', 'hamlet', 'romeo', 'muchado'];
+      }
+      if (!state.votes) state.votes = {};
+      let blindMode = false;
+
+      function getActivePlays() {
+        return state.selectedPlays.map(id => ALL_PLAYS.find(p => p.id === id)).filter(Boolean);
+      }
+
+      /* ================= TABS ================= */
+      const tabButtons = document.querySelectorAll('.nav-tab');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      function activateTab(tabName) {
+        tabButtons.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tabName)));
+        tabPanels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabName));
+        saveState({ activeTab: tabName });
+      }
+      tabButtons.forEach(b => b.addEventListener('click', () => activateTab(b.dataset.tab)));
+      if (state.activeTab && document.getElementById('panel-' + state.activeTab)) {
+        activateTab(state.activeTab);
+      }
+
+      /* ================= HERO ACTIVE PLAYS & 8-PLAY VOTE ================= */
+      const heroActivePlays = document.getElementById('heroActivePlays');
+      const teaserGrid = document.getElementById('teaserGrid');
+      const selectionStatus = document.getElementById('selectionStatus');
+      const blindToggleBtn = document.getElementById('blindToggleBtn');
+
+      function renderHeroPills() {
+        const active = getActivePlays();
+        heroActivePlays.innerHTML = active.map(p => `<span class="active-play-tag">${p.title}</span>`).join('');
+        selectionStatus.textContent = `${state.selectedPlays.length} / 4 plays active`;
+      }
+
+      function renderTeasers() {
+        renderHeroPills();
+        teaserGrid.innerHTML = ALL_PLAYS.map((p, idx) => {
+          const isSelected = state.selectedPlays.includes(p.id);
+          const votes = state.votes[p.id] || 0;
+          const displayTitle = blindMode ? `Mystery Play #${idx + 1}` : p.title;
+          return `
+            <article class="teaser-card ${p.genre === 'Comedy' ? 'comedy' : ''} ${isSelected ? 'selected-play' : ''}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+                <span class="pill ${p.genre === 'Comedy' ? 'pill-comedy' : 'pill-tragedy'}">${p.genre}</span>
+                ${isSelected ? '<span class="pill" style="background:var(--green-soft); color:var(--green);">✓ Active</span>' : ''}
+              </div>
+              <h3 style="margin:0.1rem 0 0; font-size:1.12rem;">${displayTitle}</h3>
+              <div style="font-size:0.78rem; font-weight:700; color:var(--gold);">${p.theme}</div>
+              <p style="margin:0; font-size:0.84rem; color:var(--ink-muted);">${p.blindPitch}</p>
+              <div class="teaser-props"><strong>Clue Props:</strong> ${p.props.map(pr => pr.label).join(' &bull; ')}</div>
+              <div class="teaser-footer no-print">
+                <div class="vote-counter" aria-label="Votes for ${displayTitle}">
+                  <button type="button" class="btn btn-sm" data-vote-dec="${p.id}" aria-label="Remove vote">−</button>
+                  <span class="vote-num">${votes}</span>
+                  <button type="button" class="btn btn-sm" data-vote-inc="${p.id}" aria-label="Add vote">+1</button>
+                </div>
+                <button type="button" class="btn btn-sm ${isSelected ? 'btn-primary' : ''}" data-toggle-play="${p.id}">
+                  ${isSelected ? 'Selected ✓' : 'Select Play'}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        teaserGrid.querySelectorAll('[data-vote-inc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.voteInc;
+            const votes = Object.assign({}, state.votes, { [id]: (state.votes[id] || 0) + 1 });
+            state = saveState({ votes });
+            renderTeasers();
+          });
+        });
+        teaserGrid.querySelectorAll('[data-vote-dec]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.voteDec;
+            const votes = Object.assign({}, state.votes, { [id]: Math.max(0, (state.votes[id] || 0) - 1) });
+            state = saveState({ votes });
+            renderTeasers();
+          });
+        });
+        teaserGrid.querySelectorAll('[data-toggle-play]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.togglePlay;
+            let list = state.selectedPlays.slice();
+            if (list.includes(id)) {
+              if (list.length <= 1) return;
+              list = list.filter(x => x !== id);
+            } else {
+              if (list.length >= 4) list.shift();
+              list.push(id);
+            }
+            state = saveState({ selectedPlays: list });
+            renderTeasers();
+            syncDynamicSections();
+          });
+        });
+      }
+
+      blindToggleBtn.addEventListener('click', () => {
+        blindMode = !blindMode;
+        blindToggleBtn.textContent = blindMode
+          ? '👁️ Reveal Play Titles'
+          : '🎭 Enable Blind Date Mode (Hide Titles)';
+        renderTeasers();
+      });
+
+      document.getElementById('pickTop4Btn').addEventListener('click', () => {
+        const sorted = ALL_PLAYS.slice().sort((a, b) => (state.votes[b.id] || 0) - (state.votes[a.id] || 0));
+        const top4 = sorted.slice(0, 4).map(p => p.id);
+        state = saveState({ selectedPlays: top4 });
+        blindMode = false;
+        blindToggleBtn.textContent = '🎭 Enable Blind Date Mode (Hide Titles)';
+        renderTeasers();
+        syncDynamicSections();
+      });
+
+      document.getElementById('resetVotesBtn').addEventListener('click', () => {
+        state = saveState({ votes: {} });
+        renderTeasers();
+      });
+
+      const copyShareBtn = document.getElementById('copyShareBtn');
+      copyShareBtn.addEventListener('click', () => {
+        const base = window.location.href.split('?')[0];
+        const shareUrl = `${base}?plays=${state.selectedPlays.join(',')}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(() => {
+            copyShareBtn.textContent = '✓ Link Copied!';
+            setTimeout(() => { copyShareBtn.textContent = '🔗 Copy Link with Chosen 4'; }, 2000);
+          }).catch(() => prompt('Copy this link with your 4 chosen plays:', shareUrl));
+        } else {
+          prompt('Copy this link with your 4 chosen plays:', shareUrl);
+        }
+      });
+
+      /* ================= DETECTIVE MARKET MATCHING GAME ================= */
+      let gameMode = 'props';
+      let selectedClueId = null;
+      let matchedMap = {};
+      let shuffledClues = [];
+
+      const clueTray = document.getElementById('clueTray');
+      const dropGrid = document.getElementById('dropGrid');
+      const gameScore = document.getElementById('gameScore');
+      const gameFeedback = document.getElementById('gameFeedback');
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function setFeedback(msg, kind) {
+        gameFeedback.textContent = msg;
+        gameFeedback.className = 'feedback-bar' + (kind ? ' ' + kind : '');
+      }
+
+      function initGame(mode) {
+        gameMode = mode || gameMode;
+        selectedClueId = null;
+        matchedMap = {};
+        const plays = getActivePlays();
+        if (gameMode === 'props') {
+          shuffledClues = shuffle(plays.flatMap(p => p.props.map(pr => ({ id: pr.id, text: pr.label, playId: p.id }))));
+        } else {
+          shuffledClues = shuffle(plays.map(p => ({ id: p.quote.id, text: p.quote.text, playId: p.id })));
+        }
+        setFeedback('Select a card above, then click the play it belongs to.', '');
+        renderGame();
+      }
+
+      function renderGame() {
+        const plays = getActivePlays();
+        const total = shuffledClues.length;
+        const matchedCount = Object.keys(matchedMap).length;
+        gameScore.textContent = `${matchedCount} / ${total} matched`;
+
+        const unmatched = shuffledClues.filter(c => !matchedMap[c.id]);
+        if (unmatched.length === 0) {
+          clueTray.innerHTML = `<div style="width:100%; text-align:center; padding:0.5rem; font-weight:700; color:var(--green);">🎉 Brilliant detective work! All ${total} ${gameMode === 'props' ? 'props' : 'micro-scenes'} matched!</div>`;
+        } else {
+          clueTray.innerHTML = unmatched.map(c => `
+            <button type="button" class="clue-chip ${gameMode === 'quotes' ? 'quote-chip' : ''} ${selectedClueId === c.id ? 'selected' : ''}" data-clue-id="${c.id}">
+              ${c.text}
+            </button>
+          `).join('');
+        }
+
+        dropGrid.innerHTML = plays.map(p => {
+          const items = shuffledClues.filter(c => matchedMap[c.id] === p.id);
+          return `
+            <button type="button" class="drop-zone ${selectedClueId ? 'ready' : ''}" data-play-id="${p.id}">
+              <div class="drop-title">${p.title}</div>
+              <div class="drop-sub">${p.genre} &bull; ${items.length}/${gameMode === 'props' ? 3 : 1} matched</div>
+              <div class="matched-list">
+                ${items.map(it => `<div class="matched-item">✓ ${it.text}</div>`).join('')}
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        clueTray.querySelectorAll('.clue-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.clueId;
+            selectedClueId = selectedClueId === id ? null : id;
+            if (selectedClueId) {
+              const clue = shuffledClues.find(c => c.id === selectedClueId);
+              setFeedback(`Selected: ${clue.text} — now click a Shakespeare play below!`, '');
+            } else {
+              setFeedback('Select a card above, then click the play it belongs to.', '');
+            }
+            renderGame();
+          });
+        });
+
+        dropGrid.querySelectorAll('.drop-zone').forEach(zone => {
+          zone.addEventListener('click', () => {
+            if (!selectedClueId) {
+              setFeedback('First click one of the cards in the tray above!', 'err');
+              return;
+            }
+            const targetPlayId = zone.dataset.playId;
+            const clue = shuffledClues.find(c => c.id === selectedClueId);
+            const targetPlay = plays.find(p => p.id === targetPlayId);
+            if (clue.playId === targetPlayId) {
+              matchedMap[clue.id] = targetPlayId;
+              selectedClueId = null;
+              setFeedback(`Spot on! "${clue.text}" belongs to ${targetPlay.title}.`, 'ok');
+              renderGame();
+              const updated = dropGrid.querySelector(`[data-play-id="${targetPlayId}"]`);
+              if (updated) {
+                updated.classList.add('flash-ok');
+                setTimeout(() => updated.classList.remove('flash-ok'), 450);
+              }
+            } else {
+              zone.classList.add('shake');
+              setFeedback(`Not quite! Ask the ${targetPlay.title} expert for a hint and try another play.`, 'err');
+              setTimeout(() => zone.classList.remove('shake'), 400);
+            }
+          });
+        });
+      }
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          initGame(btn.dataset.gameMode);
+        });
+      });
+      document.getElementById('resetGameBtn').addEventListener('click', () => initGame(gameMode));
+
+      /* ================= 3-MINUTE TIMER ================= */
+      let timerSeconds = 180;
+      let timerInterval = null;
+      const timerDisplay = document.getElementById('timerDisplay');
+      function updateTimerUI() {
+        const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+        const s = String(timerSeconds % 60).padStart(2, '0');
+        timerDisplay.textContent = `${m}:${s}`;
+      }
+      document.getElementById('timerStartBtn').addEventListener('click', () => {
+        if (timerInterval) return;
+        if (timerSeconds <= 0) timerSeconds = 180;
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          updateTimerUI();
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerDisplay.textContent = 'TIME!';
+          }
+        }, 1000);
+      });
+      document.getElementById('timerPauseBtn').addEventListener('click', () => {
+        clearInterval(timerInterval); timerInterval = null;
+      });
+      document.getElementById('timerResetBtn').addEventListener('click', () => {
+        clearInterval(timerInterval); timerInterval = null; timerSeconds = 180; updateTimerUI();
+      });
+
+      /* ================= SHAKESPEARE PASSPORT ================= */
+      const passportGrid = document.getElementById('passportGrid');
+      const passportSaveStatus = document.getElementById('passportSaveStatus');
+      function renderPassport() {
+        const plays = getActivePlays();
+        const saved = state.passport || {};
+        passportGrid.innerHTML = plays.map(p => {
+          const entry = saved[p.id] || {};
+          return `
+            <div style="background:var(--surface-alt); border:1px solid var(--border); border-radius:var(--radius-sm); padding:0.95rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.55rem;">
+                <strong style="font-family:var(--font-display); font-size:1.08rem;">${p.title}</strong>
+                <span class="pill ${p.genre === 'Comedy' ? 'pill-comedy' : 'pill-tragedy'}">${p.genre}</span>
+              </div>
+              <div class="field-group">
+                <label>3 Main Characters &amp; Relationships</label>
+                <input type="text" data-pp-play="${p.id}" data-pp-field="chars" value="${escapeAttr(entry.chars || '')}" placeholder="Who are the key characters?" />
+              </div>
+              <div class="field-group">
+                <label>Core Conflict / Drama</label>
+                <textarea data-pp-play="${p.id}" data-pp-field="conflict" placeholder="What happens? What’s the twist?">${escapeHtml(entry.conflict || '')}</textarea>
+              </div>
+              <div class="field-group">
+                <label>3 Iconic Props &amp; Why They Matter</label>
+                <input type="text" data-pp-play="${p.id}" data-pp-field="props" value="${escapeAttr(entry.props || '')}" placeholder="Prop 1, Prop 2, Prop 3..." />
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label>1-Sentence Modern Netflix Pitch</label>
+                <input type="text" data-pp-play="${p.id}" data-pp-field="pitch" value="${escapeAttr(entry.pitch || '')}" placeholder="Sell this play in one punchy modern sentence!" />
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        passportGrid.querySelectorAll('[data-pp-play]').forEach(el => {
+          el.addEventListener('input', () => {
+            const pKey = el.dataset.ppPlay;
+            const field = el.dataset.ppField;
+            const passport = Object.assign({}, state.passport || {});
+            passport[pKey] = Object.assign({}, passport[pKey] || {}, { [field]: el.value });
+            state = saveState({ passport });
+            flashSaved(passportSaveStatus);
+          });
+        });
+      }
+
+      /* ================= PLANNER, CONCEPTS, CHECKLIST, AWARDS ================= */
+      const plannerSaveStatus = document.getElementById('plannerSaveStatus');
+      document.querySelectorAll('[data-planner]').forEach(el => {
+        const key = el.dataset.planner;
+        if (state.planner && state.planner[key]) el.value = state.planner[key];
+        el.addEventListener('input', () => {
+          const planner = Object.assign({}, state.planner || {}, { [key]: el.value });
+          state = saveState({ planner });
+          flashSaved(plannerSaveStatus);
+        });
+      });
+
+      const conceptGrid = document.getElementById('conceptGrid');
+      function renderConcepts() {
+        const chosen = state.concept || '';
+        conceptGrid.innerHTML = STAGING_CONCEPTS.map(c => `
+          <button type="button" class="concept-card ${chosen === c.id ? 'chosen' : ''}" data-concept-id="${c.id}">
+            <div style="font-size:1.35rem;">${c.emoji}</div>
+            <h4>${c.title} ${chosen === c.id ? '✓' : ''}</h4>
+            <p>${c.desc}</p>
+          </button>
+        `).join('');
+        conceptGrid.querySelectorAll('.concept-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state = saveState({ concept: btn.dataset.conceptId });
+            renderConcepts();
+          });
+        });
+      }
+
+      const checklistEl = document.getElementById('rehearsalChecklist');
+      const checklistFill = document.getElementById('checklistFill');
+      const checklistPercent = document.getElementById('checklistPercent');
+      const checklistBarWrap = document.getElementById('checklistBarWrap');
+      function renderChecklist() {
+        const checks = state.checks || {};
+        checklistEl.innerHTML = REHEARSAL_TASKS.map((task, idx) => {
+          const checked = !!checks[idx];
+          return `
+            <label class="check-item ${checked ? 'done' : ''}">
+              <input type="checkbox" data-check-idx="${idx}" ${checked ? 'checked' : ''} />
+              <span>${task}</span>
+            </label>
+          `;
+        }).join('');
+        const doneCount = REHEARSAL_TASKS.filter((_, idx) => checks[idx]).length;
+        const pct = Math.round((doneCount / REHEARSAL_TASKS.length) * 100);
+        checklistFill.style.width = pct + '%';
+        checklistPercent.textContent = `${pct}% Ready (${doneCount}/${REHEARSAL_TASKS.length})`;
+        checklistBarWrap.setAttribute('aria-valuenow', String(pct));
+        checklistEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const nextChecks = Object.assign({}, state.checks || {}, { [cb.dataset.checkIdx]: cb.checked });
+            state = saveState({ checks: nextChecks });
+            renderChecklist();
+          });
+        });
+      }
+
+      const awardsSaveStatus = document.getElementById('awardsSaveStatus');
+      document.querySelectorAll('[data-award]').forEach(el => {
+        const key = el.dataset.award;
+        if (state.awards && state.awards[key]) el.value = state.awards[key];
+        el.addEventListener('input', () => {
+          const awards = Object.assign({}, state.awards || {}, { [key]: el.value });
+          state = saveState({ awards });
+          flashSaved(awardsSaveStatus);
+        });
+      });
+
+      function syncDynamicSections() {
+        renderPassport();
+        initGame(gameMode);
+      }
+      function flashSaved(el) {
+        if (!el) return;
+        el.textContent = '✓ Saved';
+        clearTimeout(el._t);
+        el._t = setTimeout(() => { el.textContent = ''; }, 1800);
+      }
+      function escapeHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/"/g, '&quot;');
+      }
+
+      /* ================= INIT ================= */
+      renderTeasers();
+      syncDynamicSections();
+      renderConcepts();
+      renderChecklist();
+      updateTimerUI();
+    })();
+  </script>
+</body>
+</html>
